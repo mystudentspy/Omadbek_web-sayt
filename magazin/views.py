@@ -1,3 +1,6 @@
+from re import search
+
+from django.db.models import Q
 from django.shortcuts import render
 from django.views import View
 from .models import Mahsulot, Sotuvchi, Oluvchi
@@ -12,12 +15,22 @@ class HomeView(View):
 
 class MahsulotView(View):
     def get(self, request):
-        mahsulotlar = Mahsulot.objects.all()
+        search = request.GET.get('search', '')
+
+        if search:
+            mahsulotlar = Mahsulot.objects.filter(
+                Q(ism__icontains=search) |
+                Q(email__icontains=search)
+            )
+        else:
+            mahsulotlar = Mahsulot.objects.all()
+
         return render(
             request,
-            'mahsulotlar/mahsulotlar.html',
+            'oluvchilar/oluvchilar.html',
             {
-                "mahsulotlar": mahsulotlar,
+                "oluvchilar": mahsulotlar,
+                "search": search,
             }
         )
 
@@ -34,12 +47,22 @@ class DetailMahsulotView(View):
 
 class SotuvchiView(View):
     def get(self, request):
-        sotuvchilar = Sotuvchi.objects.all()
+        search = request.GET.get('search', '')
+
+        if search:
+            sotuvchilar = Sotuvchi.objects.filter(
+                Q(ism__icontains=search) |
+                Q(email__icontains=search)
+            )
+        else:
+            sotuvchilar = Sotuvchi.objects.all()
+
         return render(
             request,
-            'sotuvchilar/sotuvchilar.html',
+            'oluvchilar/oluvchilar.html',
             {
-                "sotuvchilar": sotuvchilar,
+                "oluvchilar": sotuvchilar,
+                "search": search,
             }
         )
 
@@ -54,20 +77,31 @@ class DetailSotuvchiView(View):
             }
         )
 
+
 class OluvchiView(View):
     def get(self, request):
-        oluvchilar = Oluvchi.objects.all()
+        search = request.GET.get('search', '')
+
+        if search:
+            oluvchilar = Oluvchi.objects.filter(
+                Q(ism__icontains=search) |
+                Q(email__icontains=search)
+            )
+        else:
+            oluvchilar = Oluvchi.objects.all()
+
         return render(
             request,
             'oluvchilar/oluvchilar.html',
             {
                 "oluvchilar": oluvchilar,
+                "search": search,
             }
         )
 
 class DetailOluvchiView(View):
     def get(self, request, pk):
-        oluvchi = Mahsulot.objects.get(pk=pk)
+        oluvchi = Oluvchi.objects.get(pk=pk)
         return render(
             request,
             'oluvchilar/detail_oluvchi.html',
