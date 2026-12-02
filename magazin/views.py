@@ -27,9 +27,9 @@ class MahsulotView(View):
 
         return render(
             request,
-            'oluvchilar/oluvchilar.html',
+            'mahsulotlar/mahsulotlar.html',
             {
-                "oluvchilar": mahsulotlar,
+                "mahsulotlar": mahsulotlar,
                 "search": search,
             }
         )
