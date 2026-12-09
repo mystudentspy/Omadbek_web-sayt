@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Mahsulot qo'shish</title>
+</head>
+<body>
+
+    <h2>Yangi mahsulot qo'shish</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button>
+            yaratish
+        </button>
+    </form>
+
+</body>
+</html>

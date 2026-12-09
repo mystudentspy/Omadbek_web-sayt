@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block titile %}
+    Create Oluvchi
+{%endblock%}
+
+{%block content%}
+
+<h1>Sotuvchi yaratish</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>
+        yaratish
+    </button>
+</form>
+
+{% endblock %}

@@ -2,34 +2,41 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    Mahsulot
+    Oluvchi
 {% endblock %}
 
 {% block content %}
 
 <h1>Oluvchining to'liq ma'lumotlari:</h1>
 
-<h2>
-    {{ oluvchi.ism }}
-    {{ oluvchi.familya }}
-    {{ oluvchi.yosh }}
-    {{ oluvchi.email }}
-</h2>
+<h2>Ismi: {{ oluvchi.ism }}</h2>
+<h2>Yoshi: {{ oluvchi.yosh }}</h2>
+<h2>Email: {{ oluvchi.email }}</h2>
 
-<h1>Sotuvchining to'liq ma'lumotlari:</h1>
+<hr>
 
-<h2>
-    {{ sotuvchi.ism }}
-    {{ sotuvchi.familya }}
-    {{ sotuvchi.yosh }}
-    {{ sotuvchi.email }}
-</h2>
+<h1>Oluvchiga tegishli mahsulotlar:</h1>
 
-<h1>{{ mahsulot.nom }} haqida to'liq ma'lumot</h1>
+{% for mahsulot in mahsulotlar %}
 
-<h2>Nomi: {{ mahsulot.nom }}</h2>
-<h2>Narxi: {{ mahsulot.narh }}</h2>
-<h2>Rangi: {{ mahsulot.rang }}</h2>
+    <h2>Mahsulot nomi: {{ mahsulot.nom }}</h2>
+    <h2>Narxi: {{ mahsulot.narh }}</h2>
+    <h2>Rangi: {{ mahsulot.rang }}</h2>
+
+    <h3>Sotuvchining to'liq ma'lumotlari:</h3>
+
+    <h2>Ismi: {{ mahsulot.sotuvchi.ism }}</h2>
+    <h2>Familyasi: {{ mahsulot.sotuvchi.familya }}</h2>
+    <h2>Yoshi: {{ mahsulot.sotuvchi.yosh }}</h2>
+    <h2>Email: {{ mahsulot.sotuvchi.email }}</h2>
+
+    <hr>
+
+{% empty %}
+
+    <h2>Bu oluvchiga mahsulot biriktirilmagan.</h2>
+
+{% endfor %}
 
 <a href="{% url 'oluvchilar' %}">
     Orqaga

@@ -8,6 +8,13 @@
 
 <h1>Barcha mahsulotlar shu yerda</h1>
 
+<form>
+    <input name="search" placeholder="qidir" type="search" value="{{ search }}">
+    <button>
+        search
+    </button>
+</form>
+
 <ol>
     {% for i in mahsulotlar %}
         <li>
@@ -18,5 +25,13 @@
         </li>
     {% endfor %}
 </ol>
+
+<form action="{% url 'create_mahsulot' %}">
+    <button>
+        <h3>
+            +
+        </h3>
+    </button>
+</form>
 
 {% endblock %}

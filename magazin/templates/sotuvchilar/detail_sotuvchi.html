@@ -2,31 +2,41 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    Mahsulot
+    Sotuvchi
 {% endblock %}
 
 {% block content %}
 
 <h1>Sotuvchining to'liq ma'lumotlari:</h1>
 
+<h2>Ismi: {{ sotuvchi.ism }}</h2>
+<h2>Familyasi: {{ sotuvchi.familya }}</h2>
+<h2>Yoshi: {{ sotuvchi.yosh }}</h2>
+<h2>Email: {{ sotuvchi.email }}</h2>
 
-<h2>{{ sotuvchi.ism }}</h2>
-<h2>{{ sotuvchi.familya }}</h2>
-<h2>{{ sotuvchi.yosh }}</h2>
-<h2>{{ sotuvchi.email }}</h2>
+<hr>
 
-<h1>Oluvchining to'liq ma'lumotlari:</h1>
+<h1>Sotuvchiga tegishli mahsulotlar:</h1>
 
-<h2>{{ oluvchi.ism }}</h2>
-<h2>{{ oluvchi.familya }}</h2>
-<h2>{{ oluvchi.yosh }}</h2>
-<h2>{{ oluvchi.email }}</h2>
+{% for mahsulot in mahsulotlar %}
 
-<h1>{{ mahsulot.nom }} haqida to'liq ma'lumot</h1>
+    <h2>Mahsulot nomi: {{ mahsulot.nom }}</h2>
+    <h2>Narxi: {{ mahsulot.narh }}</h2>
+    <h2>Rangi: {{ mahsulot.rang }}</h2>
 
-<h2>Nomi: {{ mahsulot.nom }}</h2>
-<h2>Narxi: {{ mahsulot.narh }}</h2>
-<h2>Rangi: {{ mahsulot.rang }}</h2>
+    <h3>Oluvchining ma'lumotlari:</h3>
+
+    <h2>Ismi: {{ mahsulot.oluvchi.ism }}</h2>
+    <h2>Yoshi: {{ mahsulot.oluvchi.yosh }}</h2>
+    <h2>Email: {{ mahsulot.oluvchi.email }}</h2>
+
+    <hr>
+
+{% empty %}
+
+    <h2>Bu sotuvchida hali mahsulot mavjud emas.</h2>
+
+{% endfor %}
 
 <a href="{% url 'sotuvchilar' %}">
     Orqaga
