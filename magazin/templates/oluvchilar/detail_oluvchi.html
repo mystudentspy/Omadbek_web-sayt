@@ -1,45 +1,33 @@
-
 {% extends 'base.html' %}
-
 {% block title %}
     Oluvchi
 {% endblock %}
-
 {% block content %}
+<h1>{{ oluvchi.ism }} haqida toliq info</h1>
 
-<h1>Oluvchining to'liq ma'lumotlari:</h1>
+<h1>
 
-<h2>Ismi: {{ oluvchi.ism }}</h2>
-<h2>Yoshi: {{ oluvchi.yosh }}</h2>
-<h2>Email: {{ oluvchi.email }}</h2>
+ism: {{ oluvchi.ism }}
+    <br>
+email: {{ oluvchi.email }}
+    <br>
 
-<hr>
+yosh: {{ oluvchi.yosh }}
+</h1>
 
-<h1>Oluvchiga tegishli mahsulotlar:</h1>
 
-{% for mahsulot in mahsulotlar %}
+    <div style="display: flex; gap: 10px;">
+    <form action="{% url 'oluvchilar' %}">
+        <button type="submit">
+            orqaga
+        </button>
+    </form>
 
-    <h2>Mahsulot nomi: {{ mahsulot.nom }}</h2>
-    <h2>Narxi: {{ mahsulot.narh }}</h2>
-    <h2>Rangi: {{ mahsulot.rang }}</h2>
-
-    <h3>Sotuvchining to'liq ma'lumotlari:</h3>
-
-    <h2>Ismi: {{ mahsulot.sotuvchi.ism }}</h2>
-    <h2>Familyasi: {{ mahsulot.sotuvchi.familya }}</h2>
-    <h2>Yoshi: {{ mahsulot.sotuvchi.yosh }}</h2>
-    <h2>Email: {{ mahsulot.sotuvchi.email }}</h2>
-
-    <hr>
-
-{% empty %}
-
-    <h2>Bu oluvchiga mahsulot biriktirilmagan.</h2>
-
-{% endfor %}
-
-<a href="{% url 'oluvchilar' %}">
-    Orqaga
-</a>
+    <a href="{% url 'delete_oluvchi' oluvchi.pk %}">
+        <button>
+            o'chirish
+        </button>
+    </a>
+</div>
 
 {% endblock %}

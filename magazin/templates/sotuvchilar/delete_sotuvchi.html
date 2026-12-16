@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}
+    Delete Sotuvchi
+{% endblock %}
+{% block content %}
+<h1>{{ sotuvchi.ism }} ni o'chirish</h1>
+
+
+<div style="display: flex; gap: 20px">
+    <form method="post">
+    {% csrf_token %}
+    <button>
+        o'chirish
+    </button>
+    </form>
+
+    <form action="{% url 'sotuvchilar' %}">
+        <button>
+            orqaga
+        </button>
+    </form>
+</div>
+
+{% endblock %}

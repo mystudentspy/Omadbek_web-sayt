@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}
+    Delete Mahsulot
+{% endblock %}
+{% block content %}
+<h1>{{ mahsulot.nom }} ni o'chirish</h1>
+
+
+<div style="display: flex; gap: 20px">
+    <form method="post">
+    {% csrf_token %}
+    <button>
+        o'chirish
+    </button>
+    </form>
+
+    <form action="{% url 'mahsulotlar' %}">
+        <button>
+            orqaga
+        </button>
+    </form>
+</div>
+
+{% endblock %}

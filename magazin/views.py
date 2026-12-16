@@ -44,6 +44,38 @@ class DetailMahsulotView(View):
             }
         )
 
+class CreateMahsulotView(View):
+    def get(self, request):
+        form = MahsulotForm()
+        return render(
+            request,
+            'mahsulotlar/create_mahsulot.html',
+            {
+                'form': form,
+            }
+        )
+
+    def post(self, request):
+        form = MahsulotForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect("mahsulotlar")
+
+class DeleteMahsulotView(View):
+    def get(self, request, pk):
+        mahsulot = get_object_or_404(Mahsulot, pk=pk)
+        return render(
+            request,
+            'mahsulotlar/delete_mahsulot.html',
+            {
+                'mahsulot': mahsulot,
+            }
+        )
+    def post(self, request, pk):
+        mahsulot = get_object_or_404(Mahsulot, pk=pk)
+        mahsulot.delete()
+        return redirect('mahsulotlar')
+
 
 class SotuvchiView(View):
     def get(self, request):
@@ -86,6 +118,39 @@ class DetailSotuvchiView(View):
             }
         )
 
+class CreateSotuvchiView(View):
+    def get(self, request):
+        form = SotuvchiForm()
+        return render(
+            request,
+            'sotuvchilar/create_sotuvchi.html',
+            {
+                "form": form,
+            }
+        )
+
+    def post(self, request):
+        form = SotuvchiForm(request.POST, request.FILES)
+        print(form.is_valid())
+
+        if form.is_valid():
+            form.save()
+            return redirect('sotuvchilar')
+
+class DeleteSotuvchiView(View):
+    def get(self, request, pk):
+        sotuvchi = get_object_or_404(Sotuvchi, pk=pk)
+        return render(
+            request,
+            'sotuvchilar/delete_sotuvchi.html',
+            {
+                'sotuvchilar': sotuvchi,
+            }
+        )
+    def post(self, request, pk):
+        sotuvchi = get_object_or_404(Sotuvchi, pk=pk)
+        sotuvchi.delete()
+        return redirect('sotuvchilar')
 
 
 class OluvchiView(View):
@@ -145,39 +210,17 @@ class CreateOluvchiView(View):
             form.save()
             return redirect('oluvchilar')
 
-
-class CreateSotuvchiView(View):
-    def get(self, request):
-        form = SotuvchiForm()
+class DeleteOluvchiView(View):
+    def get(self, request, pk):
+        oluvchi = get_object_or_404(Oluvchi, pk=pk)
         return render(
             request,
-            'sotuvchilar/create_sotuvchi.html',
+            'oluvchilar/delete_oluvchi.html',
             {
-                "form": form,
+                'oluvchi': oluvchi,
             }
         )
-
-    def post(self, request):
-        form = SotuvchiForm(request.POST, request.FILES)
-        print(form.is_valid())
-
-        if form.is_valid():
-            form.save()
-            return redirect('sotuvchilar')
-
-class CreateMahsulotView(View):
-    def get(self, request):
-        form = MahsulotForm()
-        return render(
-            request,
-            'mahsulotlar/create_mahsulot.html',
-            {
-                'form': form,
-            }
-        )
-
-    def post(self, request):
-        form = MahsulotForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            return redirect("mahsulotlar")
+    def post(self, request, pk):
+        oluvchi = get_object_or_404(Oluvchi, pk=pk)
+        oluvchi.delete()
+        return redirect('oluvchilar')
