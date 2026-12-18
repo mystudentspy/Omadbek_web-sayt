@@ -28,6 +28,11 @@ yosh: {{ oluvchi.yosh }}
             o'chirish
         </button>
     </a>
+        <a href="{% url 'update_oluvchi' oluvchi.pk %}">
+            <button>
+                edit
+            </button>
+        </a>
 </div>
 
 {% endblock %}

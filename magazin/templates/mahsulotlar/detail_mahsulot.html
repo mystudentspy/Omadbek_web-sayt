@@ -3,7 +3,7 @@
     Mahsulot
 {% endblock %}
 {% block content %}
-<h1>{{ mahsulot.nom }} haqida toliq info</h1>
+<h1>{{ sotuvchi.ism }} haqida toliq info</h1>
 
 <h1>
 
@@ -28,6 +28,11 @@ yosh: {{ mahsulot.rang }}
             o'chirish
         </button>
     </a>
+        <a href="{% url 'update_mahsulot' mahsulot.pk %}">
+            <button>
+                edit
+            </button>
+        </a>
 </div>
 
 {% endblock %}

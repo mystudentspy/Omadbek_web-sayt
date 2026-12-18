@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}
+    Update Sotuvchi
+{% endblock %}
+{% block content %}
+<h1>{{ sotuvchi.ism }} ni o'zgartirish</h1>
+
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>
+        update
+    </button>
+</form>
+
+
+    <div style="display: flex; gap: 10px;">
+    <form action="{% url 'sotuvchilar' %}">
+        <button type="submit">
+            orqaga
+        </button>
+    </form>
+</div>
+
+{% endblock %}

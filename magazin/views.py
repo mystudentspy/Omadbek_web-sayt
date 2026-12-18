@@ -2,9 +2,9 @@ from django.db.models import Q
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views import View
 from .forms import OluvchiForm, SotuvchiForm, MahsulotForm
-from magazin.models import Oluvchi, Sotuvchi, Mahsulot
+from .models import Oluvchi, Sotuvchi, Mahsulot
 
-
+        
 class HomeView(View):
     def get(self, request):
         return render(request, 'home.html')
@@ -76,6 +76,24 @@ class DeleteMahsulotView(View):
         mahsulot.delete()
         return redirect('mahsulotlar')
 
+class UpdateMahsulotView(View):
+    def get(self, request, pk):
+        mahsulot = get_object_or_404(Mahsulot, pk=pk)
+        form = MahsulotForm(instance=mahsulot)
+        return render(
+            request,
+            'mahsulotlar/update_mahsulot.html',
+            {
+                'form': form,
+                'mahsulot': mahsulot,
+            }
+        )
+    def post(self, request, pk):
+        mahsulot = get_object_or_404(Mahsulot, pk=pk)
+        form = MahsulotForm(request.POST, request.FILES, instance=mahsulot)
+        if form.is_valid():
+            form.save()
+            return redirect("mahsulotlar")
 
 class SotuvchiView(View):
     def get(self, request):
@@ -174,6 +192,25 @@ class OluvchiView(View):
             }
         )
 
+class UpdateSotuvchiView(View):
+    def get(self, request, pk):
+        sotuvchi = get_object_or_404(Sotuvchi, pk=pk)
+        form = SotuvchiForm(instance=sotuvchi)
+        return render(
+            request,
+            'sotuvchilar/update_sotuvchi.html',
+            {
+                'form': form,
+                'sotuvchi': sotuvchi,
+            }
+        )
+    def post(self, request, pk):
+        sotuvchi = get_object_or_404(Sotuvchi, pk=pk)
+        form = SotuvchiForm(request.POST, request.FILES, instance=sotuvchi)
+        if form.is_valid():
+            form.save()
+            return redirect("sotuvchilar")
+
 
 class DetailOluvchiView(View):
     def get(self, request, pk):
@@ -224,3 +261,23 @@ class DeleteOluvchiView(View):
         oluvchi = get_object_or_404(Oluvchi, pk=pk)
         oluvchi.delete()
         return redirect('oluvchilar')
+
+class UpdateOluvchiView(View):
+    def get(self, request, pk):
+        oluvchi = get_object_or_404(Oluvchi, pk=pk)
+        form = OluvchiForm(instance=oluvchi)
+        return render(
+            request,
+            'oluvchilar/update_oluvchi.html',
+            {
+                'form': form,
+                'oluvchi': oluvchi,
+            }
+        )
+
+    def post(self, request, pk):
+        oluvchi = get_object_or_404(Oluvchi, pk=pk)
+        form = OluvchiForm(request.POST, request.FILES, instance=oluvchi)
+        if form.is_valid():
+            form.save()
+            return redirect("oluvchilar")
